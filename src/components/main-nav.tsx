@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ClipboardCheck, Home, Library, MessagesSquare, Users, Video } from "lucide-react";
+import { Bot, ClipboardCheck, Home, Library, MessagesSquare, Users, Video, ShieldAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -13,9 +14,11 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ThemeToggle } from "./theme-toggle";
+import { Button } from "./ui/button";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
@@ -53,6 +56,17 @@ export function MainNav() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+        </SidebarMenu>
+        <SidebarSeparator className="my-4"/>
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <Button variant="destructive" className="w-full justify-start" asChild>
+                    <Link href="/crisis-support">
+                        <ShieldAlert/>
+                        <span>Crisis Support</span>
+                    </Link>
+                </Button>
+            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
