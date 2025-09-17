@@ -3,36 +3,47 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLanguage } from '@/context/language-context';
-import { translateText } from '@/ai/flows/ai-translate-text';
+import { translateText, TranslateTextInput, TranslateTextOutput } from '@/ai/flows/ai-translate-text';
 
 type TranslationCache = { [key: string]: string };
 
 const translationCache: TranslationCache = {};
 const listeners = new Set<() => void>();
-const pendingTranslations = new Set<string>();
 
-const translateAndCache = async (text: string, language: string) => {
-  const cacheKey = `${language}:${text}`;
-  if (translationCache[cacheKey] || pendingTranslations.has(cacheKey)) {
-    return;
-  }
+let translationQueue = new Set<string>();
+let debounceTimer: NodeJS.Timeout | null = null;
 
-  pendingTranslations.add(cacheKey);
+const processTranslationQueue = async (language: string) => {
+  if (translationQueue.size === 0) return;
+
+  const textsToTranslate = Array.from(translationQueue);
+  translationQueue.clear();
 
   try {
-    const result = await translateText({ text, targetLanguage: language });
-    if (result.translation) {
-      translationCache[cacheKey] = result.translation;
+    const result = await translateText({
+      texts: textsToTranslate,
+      targetLanguage: language,
+    });
+    
+    if (result.translations) {
+      Object.entries(result.translations).forEach(([original, translated]) => {
+        const cacheKey = `${language}:${original}`;
+        translationCache[cacheKey] = translated;
+      });
+      
+      // Notify all components to re-render with the new translations
       listeners.forEach((listener) => listener());
-    } else {
-      // Cache the original text if translation fails to prevent retries
-      translationCache[cacheKey] = text;
     }
   } catch (error) {
-    console.error('Translation error:', error);
-    translationCache[cacheKey] = text; // Cache original on error
-  } finally {
-    pendingTranslations.delete(cacheKey);
+    console.error('Translation batch error:', error);
+    // On error, use original text to prevent constant retries
+    textsToTranslate.forEach(text => {
+        const cacheKey = `${language}:${text}`;
+        if (!translationCache[cacheKey]) {
+            translationCache[cacheKey] = text;
+        }
+    });
+    listeners.forEach((listener) => listener());
   }
 };
 
@@ -40,52 +51,63 @@ export const useTranslation = () => {
   const { language } = useLanguage();
   const [, forceUpdate] = useState(0);
 
-  const textsToTranslate = useRef<Set<string>>(new Set());
+  // A ref to store the texts this component instance needs.
+  const requiredTexts = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     const listener = () => {
-      forceUpdate((c) => c + 1);
+      // Re-render the component if it uses any of the newly available translations
+      let shouldUpdate = false;
+      for (const text of requiredTexts.current) {
+        const cacheKey = `${language}:${text}`;
+        if (translationCache[cacheKey]) {
+          shouldUpdate = true;
+          break;
+        }
+      }
+      if (shouldUpdate) {
+        forceUpdate((c) => c + 1);
+      }
     };
+
     listeners.add(listener);
     return () => {
       listeners.delete(listener);
     };
-  }, []);
+  }, [language]);
+
 
   const t = useCallback(
     (text: string): string => {
-      if (!text || typeof text !== 'string' || language === 'English') {
+      if (!text || typeof text !== 'string') {
+        return '';
+      }
+      if (language === 'English') {
         return text;
       }
 
-      // Add text to the set of required translations for this component instance
-      if (!textsToTranslate.current.has(text)) {
-          textsToTranslate.current.add(text);
-      }
+      requiredTexts.current.add(text);
 
       const cacheKey = `${language}:${text}`;
       if (translationCache[cacheKey]) {
         return translationCache[cacheKey];
       }
-      
-      // If not in cache, return original text. The effect below will handle fetching.
+
+      // If not in cache, add to queue for the next batch
+      translationQueue.add(text);
+
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+      }
+      debounceTimer = setTimeout(() => {
+        processTranslationQueue(language);
+      }, 100); // Wait 100ms to collect more texts
+
+      // Return original text for now
       return text;
     },
     [language]
   );
   
-  // This effect will run after render and will trigger translations
-  useEffect(() => {
-    if (language !== 'English') {
-        textsToTranslate.current.forEach(text => {
-            const cacheKey = `${language}:${text}`;
-            if (!translationCache[cacheKey]) {
-                translateAndCache(text, language);
-            }
-        });
-    }
-  }, [language, textsToTranslate.current]);
-
-
   return { t, language };
 };
