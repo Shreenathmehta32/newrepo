@@ -12,6 +12,7 @@ import { ForumPost } from "@/lib/definitions";
 import { ArrowLeft, MessageCircle, PenSquare } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function ForumChannelPage({
   params,
@@ -99,6 +100,3 @@ export default function ForumChannelPage({
     </div>
   );
 }
-
-// Added Card and CardContent for consistency, but the prompt's table doesn't require it. Let's wrap Table in Card.
-import { Card, CardContent } from "@/components/ui/card";

@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Phq9Form } from "@/components/screening/phq9-form";
 import { Gad7Form } from "@/components/screening/gad7-form";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function ScreeningPage() {
   return (
