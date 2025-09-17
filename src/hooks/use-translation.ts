@@ -1,77 +1,95 @@
 
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLanguage } from '@/context/language-context';
 import { translateText } from '@/ai/flows/ai-translate-text';
 
-// In-memory cache for translations
-const translationCache = new Map<string, string>();
-// Queue for pending translations
-const translationQueue = new Set<string>();
-// Component rerender callbacks
-const rerenderListeners = new Set<() => void>();
+type TranslationCache = { [key: string]: string };
 
-const processQueue = async (text: string, targetLanguage: string) => {
-  const cacheKey = `${targetLanguage}:${text}`;
-  if (translationQueue.has(cacheKey) || translationCache.has(cacheKey)) {
+// This is a global cache for translations to avoid re-translating the same text.
+const translationCache: TranslationCache = {};
+
+// A set of listeners to trigger re-renders on components that use the hook.
+const listeners = new Set<() => void>();
+
+// A set to keep track of texts that are currently being translated.
+const pendingTranslations = new Set<string>();
+
+const translateAndCache = async (text: string, language: string) => {
+  const cacheKey = `${language}:${text}`;
+  if (translationCache[cacheKey] || pendingTranslations.has(cacheKey)) {
     return;
   }
 
-  translationQueue.add(cacheKey);
+  pendingTranslations.add(cacheKey);
 
   try {
-    const result = await translateText({ text, targetLanguage });
+    const result = await translateText({ text, targetLanguage: language });
     if (result.translation) {
-      translationCache.set(cacheKey, result.translation);
-      // Notify all subscribed components to rerender
-      rerenderListeners.forEach(listener => listener());
+      translationCache[cacheKey] = result.translation;
+      // When a translation is ready, notify all components to update.
+      listeners.forEach((listener) => listener());
     }
   } catch (error) {
     console.error('Translation error:', error);
-    // Optionally, handle error, e.g., by caching the original text
-    translationCache.set(cacheKey, text);
+    // If translation fails, store the original text to prevent retrying.
+    translationCache[cacheKey] = text;
   } finally {
-    translationQueue.delete(cacheKey);
+    pendingTranslations.delete(cacheKey);
   }
 };
 
 export const useTranslation = () => {
   const { language } = useLanguage();
-  // A simple state to trigger rerender
-  const [, setForceRerender] = useState(0);
+  const [, forceUpdate] = useState(0);
+
+  // A ref to store all texts that this component instance needs to translate.
+  const textsToTranslate = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    const onRerender = () => setForceRerender(c => c + 1);
-    rerenderListeners.add(onRerender);
+    // Subscribe this component to the global listeners.
+    const listener = () => forceUpdate((c) => c + 1);
+    listeners.add(listener);
     return () => {
-      rerenderListeners.delete(onRerender);
+      listeners.delete(listener);
     };
   }, []);
 
+  useEffect(() => {
+    // When the language changes, trigger translations for all texts
+    // that have been requested by this component.
+    if (language !== 'English') {
+      textsToTranslate.current.forEach(text => {
+        translateAndCache(text, language);
+      });
+    }
+  }, [language]);
+
+
   const t = useCallback((text: string): string => {
-    if (language === 'English' || !text) {
+    if (!text || language === 'English') {
       return text;
     }
 
     const cacheKey = `${language}:${text}`;
-    const translatedText = translationCache.get(cacheKey);
-
-    if (translatedText) {
-      return translatedText;
+    if (translationCache[cacheKey]) {
+      return translationCache[cacheKey];
+    }
+    
+    // If the text is not in the cache, add it to this component's list of needed
+    // translations and kick off the translation process.
+    if (!textsToTranslate.current.has(text)) {
+        textsToTranslate.current.add(text);
+        if (typeof window !== 'undefined') {
+            translateAndCache(text, language);
+        }
     }
 
-    // If not in cache, trigger translation but return original text for now.
-    // The component will re-render once the translation is available via the listener.
-    if (typeof window !== 'undefined') {
-      processQueue(text, language);
-    }
-
-    // Return original text while translation is in progress
+    // Return the original text for now. The component will re-render
+    // with the translation once it's available.
     return text;
   }, [language]);
 
   return { t, language };
 };
-
-    
