@@ -23,6 +23,12 @@
       "description": "Peer support forum illustration",
       "imageUrl": "https://picsum.photos/seed/104/600/400",
       "imageHint": "community discussion"
+    },
+    {
+      "id": "hero-image",
+      "description": "A supportive and calm image for the hero section.",
+      "imageUrl": "https://picsum.photos/seed/105/1200/600",
+      "imageHint": "calm nature"
     }
   ]
 }
