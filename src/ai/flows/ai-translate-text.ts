@@ -32,9 +32,9 @@ const translateTextPrompt = ai.definePrompt({
   name: 'translateTextPrompt',
   input: {schema: TranslateTextInputSchema},
   output: {schema: TranslateTextOutputSchema},
-  prompt: `Translate the following JSON-encoded array of strings into {{targetLanguage}}.
+  prompt: `Translate the following JSON array of strings into {{targetLanguage}}.
 
-{{#block "json"}}{{texts}}{{/block}}
+{{{json texts}}}
 
 Return a JSON object that maps each original string to its translation.`,
 });
