@@ -31,12 +31,12 @@ export async function translateText(
 const translateTextPrompt = ai.definePrompt({
   name: 'translateTextPrompt',
   input: {schema: TranslateTextInputSchema},
-  output: {schema: TranslateTextOutputSchema},
+  output: {schema: z.object({json_string: z.string().describe('A JSON string mapping each original string to its translation.')}) },
   prompt: `Translate the following JSON array of strings into {{targetLanguage}}.
 
 {{{json texts}}}
 
-Return a JSON object that maps each original string to its translation.`,
+Return a JSON object string that maps each original string to its translation. The JSON object should be inside a 'json_string' field.`,
 });
 
 
@@ -46,7 +46,7 @@ const translateTextFlow = ai.defineFlow(
     inputSchema: TranslateTextInputSchema,
     outputSchema: TranslateTextOutputSchema,
   },
-  async (input: TranslateTextInput) => {
+  async (input: TranslateTextInput): Promise<TranslateTextOutput> => {
     if (!input.texts || input.texts.length === 0) {
       return { translations: {} };
     }
@@ -61,6 +61,16 @@ const translateTextFlow = ai.defineFlow(
       texts: uniqueTexts,
     });
     
-    return output || { translations: {} };
+    if (output?.json_string) {
+        try {
+            const translations = JSON.parse(output.json_string);
+            return { translations };
+        } catch (e) {
+            console.error("Failed to parse translation JSON:", e);
+            return { translations: {} };
+        }
+    }
+
+    return { translations: {} };
   }
 );
