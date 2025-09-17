@@ -1,7 +1,9 @@
+
 "use client";
 
 import * as React from "react";
 import { Languages } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const supportedLanguages = [
+export const supportedLanguages = [
   "English",
   "Hindi",
   "Bengali",
@@ -28,14 +30,10 @@ const supportedLanguages = [
 ];
 
 export function LanguageSwitcher() {
-  // In a real implementation, this would come from a context
-  const [selectedLanguage, setSelectedLanguage] = React.useState("English");
+  const { setLanguage } = useLanguage();
 
   const handleSelect = (language: string) => {
-    setSelectedLanguage(language);
-    // Here you would typically call a function from your i18n context
-    // to change the application's language.
-    console.log(`Language changed to: ${language}`);
+    setLanguage(language);
   };
 
   return (
