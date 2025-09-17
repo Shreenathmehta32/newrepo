@@ -15,6 +15,7 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
@@ -54,15 +55,18 @@ export function MainNav() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex items-center gap-3 p-2">
-          <Avatar>
-            <AvatarImage src="https://i.pravatar.cc/150?u=student" />
-            <AvatarFallback>S</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold text-foreground">Student User</span>
-            <span className="text-xs text-muted-foreground">Anonymous Mode</span>
+        <div className="flex items-center justify-between gap-3 p-2">
+          <div className="flex items-center gap-3">
+            <Avatar>
+              <AvatarImage src="https://i.pravatar.cc/150?u=student" />
+              <AvatarFallback>S</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-foreground">Student User</span>
+              <span className="text-xs text-muted-foreground">Anonymous Mode</span>
+            </div>
           </div>
+          <ThemeToggle />
         </div>
       </SidebarFooter>
     </Sidebar>
