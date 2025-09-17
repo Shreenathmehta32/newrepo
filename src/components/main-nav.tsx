@@ -19,6 +19,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
+import { LanguageSwitcher } from "./language-switcher";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
@@ -81,7 +82,10 @@ export function MainNav() {
               <span className="text-xs text-muted-foreground">Anonymous Mode</span>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
         </div>
       </SidebarFooter>
     </Sidebar>
