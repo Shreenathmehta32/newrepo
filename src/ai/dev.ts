@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/ai-summarize-forum-posts.ts';
+import '@/ai/flows/ai-resource-localization.ts';
+import '@/ai/flows/ai-self-help-suggestions.ts';
