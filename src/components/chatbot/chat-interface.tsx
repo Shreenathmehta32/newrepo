@@ -1,7 +1,8 @@
+
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useFormStatus } from "react-dom";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { Bot, Send, User } from "lucide-react";
 import { getBotResponse } from "@/app/(main)/chatbot/actions";
 import { Input } from "../ui/input";
@@ -43,7 +44,7 @@ export function ChatInterface() {
   const [region, setRegion] = useState("semi-urban Punjab");
   const [language, setLanguage] = useState("English");
   
-  const [formState, formAction] = useFormState(getBotResponse, {});
+  const [formState, formAction] = useActionState(getBotResponse, {});
   const [isPending, startTransition] = useTransition();
 
   const formRef = useRef<HTMLFormElement>(null);

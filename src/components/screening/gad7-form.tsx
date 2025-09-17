@@ -1,7 +1,8 @@
+
 "use client";
 
-import { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, Lightbulb } from "lucide-react";
 
 import { gad7Questions } from "@/lib/data";
@@ -43,7 +44,7 @@ function SubmitButton() {
 export function Gad7Form() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [score, setScore] = useState<number | null>(null);
-  const [formState, formAction] = useFormState(getSuggestions, {});
+  const [formState, formAction] = useActionState(getSuggestions, {});
 
   const handleValueChange = (index: number, value: string) => {
     setAnswers((prev) => ({ ...prev, [index]: parseInt(value) }));
