@@ -11,6 +11,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -24,7 +25,6 @@ import {
   User,
 } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
@@ -174,7 +174,6 @@ function DetailsStep({
     onNext({ name, email, phone });
   };
 
--
   return (
     <Card>
       <form onSubmit={handleSubmit}>
