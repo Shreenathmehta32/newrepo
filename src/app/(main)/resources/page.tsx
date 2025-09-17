@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Card,
   CardContent,
@@ -11,8 +13,10 @@ import { Resource } from "@/lib/definitions";
 import { Film, Headphones, FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "@/hooks/use-translation";
 
 function ResourceCard({ resource }: { resource: Resource }) {
+  const { t } = useTranslation();
   const Icon =
     resource.type === "video"
       ? Film
@@ -36,10 +40,10 @@ function ResourceCard({ resource }: { resource: Resource }) {
         <CardContent className="p-4">
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
             <Icon className="w-4 h-4" />
-            <span className="capitalize">{resource.type}</span>
+            <span className="capitalize">{t(resource.type)}</span>
           </div>
-          <CardTitle className="font-headline text-lg mb-1">{resource.title}</CardTitle>
-          <CardDescription>{resource.description}</CardDescription>
+          <CardTitle className="font-headline text-lg mb-1">{t(resource.title)}</CardTitle>
+          <CardDescription>{t(resource.description)}</CardDescription>
         </CardContent>
       </Card>
     </Link>
@@ -47,24 +51,25 @@ function ResourceCard({ resource }: { resource: Resource }) {
 }
 
 export default function ResourcesPage() {
+  const { t } = useTranslation();
   const allResources = resources;
   const videoResources = resources.filter((r) => r.type === "video");
   const audioResources = resources.filter((r) => r.type === "audio");
   const guideResources = resources.filter((r) => r.type === "guide");
 
   const resourceTabs = [
-    { value: "all", label: "All", data: allResources },
-    { value: "videos", label: "Videos", data: videoResources },
-    { value: "audio", label: "Audio", data: audioResources },
-    { value: "guides", label: "Guides", data: guideResources },
+    { value: "all", label: t("All"), data: allResources },
+    { value: "videos", label: t("Videos"), data: videoResources },
+    { value: "audio", label: t("Audio"), data: audioResources },
+    { value: "guides", label: t("Guides"), data: guideResources },
   ];
 
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-3xl font-headline font-bold">Resource Library</h1>
+        <h1 className="text-3xl font-headline font-bold">{t('Resource Library')}</h1>
         <p className="text-muted-foreground">
-          Explore curated content to support your mental well-being.
+          {t('Explore curated content to support your mental well-being.')}
         </p>
       </div>
 
@@ -83,7 +88,7 @@ export default function ResourcesPage() {
                 ))}
               </div>
             ) : (
-                <p className="text-center text-muted-foreground mt-8">No resources found in this category.</p>
+                <p className="text-center text-muted-foreground mt-8">{t('No resources found in this category.')}</p>
             )}
           </TabsContent>
         ))}

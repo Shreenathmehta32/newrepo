@@ -29,18 +29,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-
-const timeSlots = [
-  '09:00 AM',
-  '10:00 AM',
-  '11:00 AM',
-  '02:00 PM',
-  '03:00 PM',
-  '04:00 PM',
-];
+import { useTranslation } from '@/hooks/use-translation';
 
 function StepIndicator({ currentStep }: { currentStep: number }) {
-  const steps = ['Date & Time', 'Your Details', 'Confirmation'];
+  const { t } = useTranslation();
+  const steps = [t('Date & Time'), t('Your Details'), t('Confirmation')];
   return (
     <div className="flex items-center justify-center mb-8">
       {steps.map((step, index) => (
@@ -84,6 +77,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
 }
 
 function DoctorProfileCard({ doctor }: { doctor: Doctor }) {
+    const { t } = useTranslation();
   return (
     <Card className="overflow-hidden">
       <CardHeader className="flex-row gap-4 items-center bg-secondary/30 p-4">
@@ -93,7 +87,7 @@ function DoctorProfileCard({ doctor }: { doctor: Doctor }) {
         </Avatar>
         <div>
           <CardTitle className="font-headline text-xl">{doctor.name}</CardTitle>
-          <CardDescription>{doctor.counselingType}</CardDescription>
+          <CardDescription>{t(doctor.counselingType)}</CardDescription>
         </div>
       </CardHeader>
     </Card>
@@ -107,15 +101,25 @@ function DateTimeStep({
   doctor: Doctor;
   onNext: (date: Date, time: string) => void;
 }) {
+  const { t } = useTranslation();
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+  const timeSlots = [
+    '09:00 AM',
+    '10:00 AM',
+    '11:00 AM',
+    '02:00 PM',
+    '03:00 PM',
+    '04:00 PM',
+  ];
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Select Date & Time</CardTitle>
+        <CardTitle>{t('Select Date & Time')}</CardTitle>
         <CardDescription>
-          Choose an available slot with {doctor.name}.
+          {t('Choose an available slot with {doctorName}', { doctorName: doctor.name })}
         </CardDescription>
       </CardHeader>
       <CardContent className="grid md:grid-cols-2 gap-8">
@@ -129,7 +133,7 @@ function DateTimeStep({
         </div>
         <div className="space-y-4">
           <h3 className="font-semibold text-center md:text-left">
-            Available Time Slots
+            {t('Available Time Slots')}
           </h3>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
             {timeSlots.map((time) => (
@@ -151,7 +155,7 @@ function DateTimeStep({
           onClick={() => onNext(date!, selectedTime!)}
           disabled={!date || !selectedTime}
         >
-          Next <ChevronRight size={16} />
+          {t('Next')} <ChevronRight size={16} />
         </Button>
       </CardFooter>
     </Card>
@@ -165,6 +169,7 @@ function DetailsStep({
   onBack: () => void;
   onNext: (details: { name: string; email: string; phone: string }) => void;
 }) {
+  const { t } = useTranslation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -178,14 +183,14 @@ function DetailsStep({
     <Card>
       <form onSubmit={handleSubmit}>
         <CardHeader>
-          <CardTitle>Your Details</CardTitle>
+          <CardTitle>{t('Your Details')}</CardTitle>
           <CardDescription>
-            Please provide your information to confirm the appointment.
+            {t('Please provide your information to confirm the appointment.')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
+            <Label htmlFor="name">{t('Full Name')}</Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
@@ -199,7 +204,7 @@ function DetailsStep({
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email Address</Label>
+            <Label htmlFor="email">{t('Email Address')}</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
@@ -214,7 +219,7 @@ function DetailsStep({
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="phone">Phone Number</Label>
+            <Label htmlFor="phone">{t('Phone Number')}</Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
@@ -231,10 +236,10 @@ function DetailsStep({
         </CardContent>
         <CardFooter className="justify-between">
           <Button variant="outline" onClick={onBack}>
-            <ChevronLeft size={16} /> Back
+            <ChevronLeft size={16} /> {t('Back')}
           </Button>
           <Button type="submit">
-            Confirm Appointment <ChevronRight size={16} />
+            {t('Confirm Appointment')} <ChevronRight size={16} />
           </Button>
         </CardFooter>
       </form>
@@ -251,38 +256,39 @@ function ConfirmationStep({
   bookingDetails: any;
   onDone: () => void;
 }) {
+    const { t } = useTranslation();
   return (
     <Card>
       <CardHeader className="items-center text-center">
         <CheckCircle2 className="w-16 h-16 text-green-500 mb-4" />
-        <CardTitle className="text-2xl">Appointment Confirmed!</CardTitle>
+        <CardTitle className="text-2xl">{t('Appointment Confirmed!')}</CardTitle>
         <CardDescription>
-          Your appointment has been successfully booked.
+          {t('Your appointment has been successfully booked.')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="border rounded-lg p-4 space-y-3">
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Counselor:</span>
+            <span className="text-muted-foreground">{t('Counselor')}:</span>
             <span className="font-semibold">{doctor.name}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Date:</span>
+            <span className="text-muted-foreground">{t('Date')}:</span>
             <span className="font-semibold">{bookingDetails.date}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Time:</span>
+            <span className="text-muted-foreground">{t('Time')}:</span>
             <span className="font-semibold">{bookingDetails.time}</span>
           </div>
         </div>
         <div className="border rounded-lg p-4 space-y-3">
-          <h4 className="font-semibold">Your Details</h4>
+          <h4 className="font-semibold">{t('Your Details')}</h4>
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Name:</span>
+            <span className="text-muted-foreground">{t('Name')}:</span>
             <span className="font-semibold">{bookingDetails.details.name}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Email:</span>
+            <span className="text-muted-foreground">{t('Email')}:</span>
             <span className="font-semibold">
               {bookingDetails.details.email}
             </span>
@@ -290,13 +296,14 @@ function ConfirmationStep({
         </div>
       </CardContent>
       <CardFooter className="justify-center">
-        <Button onClick={onDone}>Back to Dashboard</Button>
+        <Button onClick={onDone}>{t('Back to Dashboard')}</Button>
       </CardFooter>
     </Card>
   );
 }
 
 export default function BookAppointmentPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const doctor = doctors.find((d) => d.id === params.id);
 
@@ -345,7 +352,7 @@ export default function BookAppointmentPage() {
         className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
       >
         <ChevronLeft size={16} />
-        Back to Counselors
+        {t('Back to Counselors')}
       </Link>
       <DoctorProfileCard doctor={doctor} />
 

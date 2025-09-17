@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ClipboardCheck, Home, Library, MessagesSquare, Users, Video, ShieldAlert } from "lucide-react";
+import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Video } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -20,18 +20,20 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 import { LanguageSwitcher } from "./language-switcher";
-
-const navItems = [
-  { href: "/", label: "Dashboard", icon: Home },
-  { href: "/chatbot", label: "AI Chatbot", icon: Bot },
-  { href: "/resources", label: "Resources", icon: Library },
-  { href: "/screening", label: "Screening", icon: ClipboardCheck },
-  { href: "/forum", label: "Forum", icon: MessagesSquare },
-  { href: "/consultation", label: "Consultation", icon: Video },
-];
+import { useTranslation } from "@/hooks/use-translation";
 
 export function MainNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: "/", label: t("Dashboard"), icon: Home },
+    { href: "/chatbot", label: t("AI Chatbot"), icon: Bot },
+    { href: "/resources", label: t("Resources"), icon: Library },
+    { href: "/screening", label: t("Screening"), icon: ClipboardCheck },
+    { href: "/forum", label: t("Forum"), icon: MessagesSquare },
+    { href: "/consultation", label: t("Consultation"), icon: Video },
+  ];
 
   return (
     <Sidebar>
@@ -64,7 +66,7 @@ export function MainNav() {
                 <Button variant="destructive" className="w-full justify-start" asChild>
                     <Link href="/crisis-support">
                         <ShieldAlert/>
-                        <span>Crisis Support</span>
+                        <span>{t("Crisis Support")}</span>
                     </Link>
                 </Button>
             </SidebarMenuItem>
@@ -78,8 +80,8 @@ export function MainNav() {
               <AvatarFallback>S</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground">Student User</span>
-              <span className="text-xs text-muted-foreground">Anonymous Mode</span>
+              <span className="text-sm font-semibold text-foreground">{t("Student User")}</span>
+              <span className="text-xs text-muted-foreground">{t("Anonymous Mode")}</span>
             </div>
           </div>
           <div className="flex items-center gap-2">

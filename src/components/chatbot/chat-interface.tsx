@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Label } from "../ui/label";
+import { useTranslation } from "@/hooks/use-translation";
 
 type Message = {
   role: "user" | "assistant" | "system";
@@ -25,20 +26,21 @@ type Message = {
 };
 
 function SubmitButton() {
+    const { t } = useTranslation();
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="icon" aria-label="Send message" disabled={pending}>
+    <Button type="submit" size="icon" aria-label={t("Send message")} disabled={pending}>
       <Send className="h-5 w-5" />
     </Button>
   );
 }
 
 export function ChatInterface() {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "system",
-      content:
-        "Welcome! I am here to help you find mental health resources. Please tell me what you're looking for, and select your region and language so I can provide the best support.",
+      content: t("Welcome! I am here to help you find mental health resources. Please tell me what you're looking for, and select your region and language so I can provide the best support."),
     },
   ]);
   const [region, setRegion] = useState("semi-urban Punjab");
@@ -59,10 +61,10 @@ export function ChatInterface() {
     } else if (formState.error) {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: `Sorry, an error occurred: ${formState.error}` },
+        { role: "assistant", content: `${t('Sorry, an error occurred')}: ${formState.error}` },
       ]);
     }
-  }, [formState]);
+  }, [formState, t]);
   
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -88,24 +90,24 @@ export function ChatInterface() {
       <Card className="mb-4">
         <CardContent className="p-4 grid md:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="region-select">Region</Label>
+              <Label htmlFor="region-select">{t('Region')}</Label>
               <Select value={region} onValueChange={setRegion}>
                 <SelectTrigger id="region-select">
-                  <SelectValue placeholder="Select your region" />
+                  <SelectValue placeholder={t("Select your region")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="rural Bihar">Rural Bihar</SelectItem>
-                  <SelectItem value="semi-urban Punjab">Semi-urban Punjab</SelectItem>
-                  <SelectItem value="Delhi-NCR">Delhi-NCR</SelectItem>
-                  <SelectItem value="Bangalore Urban">Bangalore Urban</SelectItem>
+                  <SelectItem value="rural Bihar">{t('Rural Bihar')}</SelectItem>
+                  <SelectItem value="semi-urban Punjab">{t('Semi-urban Punjab')}</SelectItem>
+                  <SelectItem value="Delhi-NCR">{t('Delhi-NCR')}</SelectItem>
+                  <SelectItem value="Bangalore Urban">{t('Bangalore Urban')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label htmlFor="language-select">Language</Label>
+              <Label htmlFor="language-select">{t('Language')}</Label>
               <Select value={language} onValueChange={setLanguage}>
                 <SelectTrigger id="language-select">
-                  <SelectValue placeholder="Select your language" />
+                  <SelectValue placeholder={t("Select your language")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="English">English</SelectItem>
@@ -171,7 +173,7 @@ export function ChatInterface() {
       <form ref={formRef} action={handleFormSubmit} className="mt-6 flex items-center gap-2">
         <Input
           name="query"
-          placeholder="Ask for resources, e.g., 'therapists near me'..."
+          placeholder={t("Ask for resources, e.g., 'therapists near me'...")}
           className="flex-grow"
           required
         />

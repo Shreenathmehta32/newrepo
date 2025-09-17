@@ -1,3 +1,5 @@
+
+'use client';
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -13,12 +15,14 @@ import { ArrowLeft, MessageCircle, PenSquare } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function ForumChannelPage({
   params,
 }: {
   params: { channel: string };
 }) {
+  const { t } = useTranslation();
   const channel = forumChannels.find((c) => c.id === params.channel);
   if (!channel) {
     notFound();
@@ -35,15 +39,15 @@ export default function ForumChannelPage({
             </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-headline font-bold">{channel.name}</h1>
-          <p className="text-muted-foreground">{channel.description}</p>
+          <h1 className="text-3xl font-headline font-bold">{t(channel.name)}</h1>
+          <p className="text-muted-foreground">{t(channel.description)}</p>
         </div>
       </div>
 
       <div className="flex justify-end">
         <Button>
           <PenSquare className="mr-2 h-4 w-4" />
-          Start a New Discussion
+          {t('Start a New Discussion')}
         </Button>
       </div>
 
@@ -52,10 +56,10 @@ export default function ForumChannelPage({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Discussion</TableHead>
-                <TableHead className="hidden md:table-cell text-center">Replies</TableHead>
-                <TableHead className="hidden md:table-cell">Author</TableHead>
-                <TableHead className="text-right">Last Activity</TableHead>
+                <TableHead>{t('Discussion')}</TableHead>
+                <TableHead className="hidden md:table-cell text-center">{t('Replies')}</TableHead>
+                <TableHead className="hidden md:table-cell">{t('Author')}</TableHead>
+                <TableHead className="text-right">{t('Last Activity')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -63,9 +67,9 @@ export default function ForumChannelPage({
                 <TableRow key={post.id} className="cursor-pointer">
                   <TableCell>
                     <Link href={`/forum/${channel.id}/${post.id}`} className="block">
-                      <div className="font-medium text-foreground hover:text-primary transition-colors">{post.title}</div>
+                      <div className="font-medium text-foreground hover:text-primary transition-colors">{t(post.title)}</div>
                       <div className="text-muted-foreground md:hidden text-xs mt-1 flex items-center gap-4">
-                        <span>by {post.author.name}</span>
+                        <span>by {t(post.author.name)}</span>
                         <div className="flex items-center gap-1">
                             <MessageCircle className="h-3 w-3" />
                             {post.replyCount}
@@ -80,10 +84,10 @@ export default function ForumChannelPage({
                     </Link>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
-                    <Link href={`/forum/${channel.id}/${post.id}`}>{post.author.name}</Link>
+                    <Link href={`/forum/${channel.id}/${post.id}`}>{t(post.author.name)}</Link>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Link href={`/forum/${channel.id}/${post.id}`}>{post.createdAt}</Link>
+                    <Link href={`/forum/${channel.id}/${post.id}`}>{t(post.createdAt)}</Link>
                   </TableCell>
                 </TableRow>
               ))}
@@ -93,8 +97,8 @@ export default function ForumChannelPage({
       </Card>
       {posts.length === 0 && (
         <div className="text-center text-muted-foreground py-12">
-            <p>No discussions here yet.</p>
-            <p>Be the first to start one!</p>
+            <p>{t('No discussions here yet.')}</p>
+            <p>{t('Be the first to start one!')}</p>
         </div>
       )}
     </div>
