@@ -144,7 +144,7 @@ export const doctors: Doctor[] = [
   {
     id: '1',
     name: 'Dr. Priya Sharma',
-    avatarUrl: 'https://i.pravatar.cc/150?u=doc1',
+    avatarUrl: 'https://i.pravatar.cc/150?u=doc1-mature-woman',
     rating: 4.8,
     experience: 8,
     counselingType: 'Student Counseling',
