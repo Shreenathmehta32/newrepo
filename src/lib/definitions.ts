@@ -43,3 +43,16 @@ export type ScreeningQuestion = {
   question: string;
   options: { text: string; value: number }[];
 };
+
+export type Doctor = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  rating: number;
+  experience: number;
+  counselingType: string;
+  specializations: string[];
+  languages: string[];
+  availability: string[];
+  communicationMethods: ('Video' | 'Phone' | 'Chat')[];
+};

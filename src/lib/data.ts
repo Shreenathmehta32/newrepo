@@ -1,5 +1,5 @@
 import { BrainCircuit, Briefcase, HeartHandshake, Smile, Users } from "lucide-react";
-import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion } from './definitions';
+import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion, Doctor } from './definitions';
 
 export const resources: Resource[] = [
   {
@@ -138,4 +138,43 @@ export const gad7Questions: ScreeningQuestion[] = [
   { question: 'Being so restless that it is hard to sit still', options: screeningOptions },
   { question: 'Becoming easily annoyed or irritable', options: screeningOptions },
   { question: 'Feeling afraid, as if something awful might happen', options: screeningOptions },
+];
+
+export const doctors: Doctor[] = [
+  {
+    id: '1',
+    name: 'Dr. Priya Sharma',
+    avatarUrl: 'https://i.pravatar.cc/150?u=doc1',
+    rating: 4.8,
+    experience: 8,
+    counselingType: 'Student Counseling',
+    specializations: ['Anxiety', 'Depression'],
+    languages: ['English', 'Hindi', 'Punjabi'],
+    availability: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    communicationMethods: ['Video', 'Phone', 'Chat'],
+  },
+  {
+    id: '2',
+    name: 'Dr. Rajesh Kumar',
+    avatarUrl: 'https://i.pravatar.cc/150?u=doc2',
+    rating: 4.9,
+    experience: 12,
+    counselingType: 'Career Counseling',
+    specializations: ['Stress Management', 'Relationship Issues'],
+    languages: ['English', 'Hindi', 'Bengali'],
+    availability: ['Mon', 'Wed', 'Fri', 'Sat'],
+    communicationMethods: ['Video', 'Phone'],
+  },
+  {
+    id: '3',
+    name: 'Dr. Meera Patel',
+    avatarUrl: 'https://i.pravatar.cc/150?u=doc3',
+    rating: 4.7,
+    experience: 10,
+    counselingType: 'Trauma Therapy',
+    specializations: ['PTSD', 'Mindfulness'],
+    languages: ['English', 'Hindi', 'Gujarati'],
+    availability: ['Tue', 'Thu', 'Fri', 'Sat', 'Sun'],
+    communicationMethods: ['Video', 'Chat'],
+  },
 ];

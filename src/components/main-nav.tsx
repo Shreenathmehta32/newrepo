@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ClipboardCheck, Home, Library, MessagesSquare, Users } from "lucide-react";
+import { Bot, ClipboardCheck, Home, Library, MessagesSquare, Users, Video } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -23,6 +23,7 @@ const navItems = [
   { href: "/resources", label: "Resources", icon: Library },
   { href: "/screening", label: "Screening", icon: ClipboardCheck },
   { href: "/forum", label: "Forum", icon: MessagesSquare },
+  { href: "/consultation", label: "Consultation", icon: Video },
 ];
 
 export function MainNav() {
