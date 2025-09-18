@@ -95,6 +95,9 @@ export function MainNav() {
               <LanguageSwitcher />
               <ThemeToggle />
             </div>
+            <p className="text-xs text-muted-foreground text-center mt-2">
+                made by Shreenath Mehta
+            </p>
         </div>
       </SidebarFooter>
     </Sidebar>
