@@ -35,10 +35,17 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
             error: validatedFields.error.flatten().fieldErrors.content?.[0] ?? 'Invalid input.',
         };
     }
+    
+    const now = new Date();
 
     try {
-        const userDocRef = doc(db, 'userProfiles', STUDENT_ID);
+        // Always add the diary entry first.
+        await addDoc(collection(db, 'diaryEntries'), {
+           ...validatedFields.data,
+           timestamp: Timestamp.fromDate(now),
+        });
 
+        const userDocRef = doc(db, 'userProfiles', STUDENT_ID);
         const newBadges: string[] = [];
 
         await runTransaction(db, async (transaction) => {
@@ -49,25 +56,22 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
             let currentBadges: string[] = [];
             let entryCount = 0;
             
-            const now = new Date();
-
             if (userDoc.exists()) {
                 const userData = userDoc.data();
+                const lastCheckIn = userData.lastCheckIn?.toDate();
+
+                // If user has already checked in today for points/streak, do not update gamification stats.
+                if (lastCheckIn && isSameDay(now, lastCheckIn)) {
+                    // We've already saved the entry, so we can just exit the transaction.
+                    return;
+                }
+
                 streak = userData.streak || 0;
                 points = userData.points || 0;
                 currentBadges = userData.badges || [];
                 entryCount = userData.entryCount || 0;
-                const lastCheckIn = userData.lastCheckIn?.toDate();
 
                 if (lastCheckIn) {
-                    if (isSameDay(now, lastCheckIn)) {
-                        // Already checked in today, just save entry and exit transaction
-                        await addDoc(collection(db, 'diaryEntries'), {
-                           ...validatedFields.data,
-                           timestamp: Timestamp.fromDate(now),
-                        });
-                        return;
-                    }
                     const yesterday = new Date(now);
                     yesterday.setDate(now.getDate() - 1);
 
@@ -94,13 +98,7 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
                 }
             });
 
-            // Save the diary entry
-            await addDoc(collection(db, 'diaryEntries'), {
-                ...validatedFields.data,
-                timestamp: Timestamp.fromDate(now),
-            });
-
-            // Update the user profile
+            // Update the user profile with new gamification stats
             transaction.set(userDocRef, { 
                 streak, 
                 points, 
@@ -117,9 +115,6 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
 
     } catch (e) {
         console.error('Firestore save error:', e);
-        if (e instanceof Error && e.message.includes('Already checked in today')) {
-             return { success: true, error: null };
-        }
         return { error: 'Failed to save your entry. Please try again.' };
     }
 }
