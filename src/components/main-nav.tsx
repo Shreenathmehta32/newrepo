@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Video, LogIn, UserPlus, LogOut } from "lucide-react";
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { cn } from "@/lib/utils";
 import {
@@ -22,15 +23,15 @@ import { Button } from "./ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { useTranslation } from "@/hooks/use-translation";
 import { Skeleton } from "./ui/skeleton";
+import { auth } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
 
 export function MainNav() {
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useTranslation();
   
-  // Hardcoded user state for UI demonstration
-  const user = null;
-  const loading = false;
+  const [user, loading, error] = useAuthState(auth);
 
 
   const navItems = [
@@ -43,7 +44,7 @@ export function MainNav() {
   ];
   
   const handleSignOut = async () => {
-    // Sign out logic would go here
+    await signOut(auth);
     router.push('/login');
   };
 
@@ -63,13 +64,13 @@ export function MainNav() {
     if (user) {
       return (
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 overflow-hidden">
             <Avatar>
-              <AvatarImage src={(user as any).photoURL || `https://i.pravatar.cc/150?u=${(user as any).uid}`} />
-              <AvatarFallback>{(user as any).email?.charAt(0).toUpperCase()}</AvatarFallback>
+              <AvatarImage src={user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`} />
+              <AvatarFallback>{user.email?.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground truncate">{(user as any).displayName || (user as any).email}</span>
+            <div className="flex flex-col overflow-hidden">
+              <span className="text-sm font-semibold text-foreground truncate">{user.displayName || user.email}</span>
             </div>
           </div>
           <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out">

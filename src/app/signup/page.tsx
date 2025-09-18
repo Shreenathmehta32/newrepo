@@ -16,6 +16,8 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-react';
+import { auth } from '@/lib/firebase';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 export default function SignupPage() {
   const [firstName, setFirstName] = useState('');
@@ -30,8 +32,26 @@ export default function SignupPage() {
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError("Sign-up is currently disabled.");
-    setLoading(false);
+    setError(null);
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(userCredential.user, {
+        displayName: `${firstName} ${lastName}`.trim(),
+      });
+      
+      toast({
+        title: 'Account Created!',
+        description: "You have been successfully signed up.",
+      });
+
+      router.push('/');
+    } catch (err: any) {
+      const firebaseError = err as { code?: string; message: string };
+      setError(firebaseError.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -46,7 +66,7 @@ export default function SignupPage() {
                {error && (
                 <Alert variant="destructive">
                   <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Sign-up Unavailable</AlertTitle>
+                  <AlertTitle>Sign-up Failed</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
