@@ -56,3 +56,12 @@ export type Doctor = {
   availability: string[];
   communicationMethods: ('Video' | 'Phone' | 'Chat')[];
 };
+
+export type Volunteer = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  description: string;
+  specializations: string[];
+  languages: string[];
+};

@@ -1,5 +1,5 @@
 import { BrainCircuit, Briefcase, HeartHandshake, Smile, Users } from "lucide-react";
-import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion, Doctor } from './definitions';
+import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion, Doctor, Volunteer } from './definitions';
 
 export const resources: Resource[] = [
   {
@@ -176,5 +176,32 @@ export const doctors: Doctor[] = [
     languages: ['English', 'Hindi', 'Gujarati'],
     availability: ['Tue', 'Thu', 'Fri', 'Sat', 'Sun'],
     communicationMethods: ['Video', 'Chat'],
+  },
+];
+
+export const volunteers: Volunteer[] = [
+  {
+    id: '1',
+    name: 'Aisha Khan',
+    avatarUrl: 'https://i.pravatar.cc/150?u=vol1',
+    description: 'A 4th-year psychology student passionate about peer support.',
+    specializations: ['Active Listening', 'Stress Management', 'Time Management'],
+    languages: ['English', 'Hindi'],
+  },
+  {
+    id: '2',
+    name: 'Ben Carter',
+    avatarUrl: 'https://i.pravatar.cc/150?u=vol2',
+    description: 'A recent graduate who is trained in crisis intervention.',
+    specializations: ['Crisis Support', 'Anxiety Coping', 'Empathy'],
+    languages: ['English'],
+  },
+  {
+    id: '3',
+    name: 'Chirag Rao',
+    avatarUrl: 'https://i.pravatar.cc/150?u=vol3',
+    description: 'A Ph.D. candidate studying educational psychology.',
+    specializations: ['Academic Pressure', 'Goal Setting', 'Motivation'],
+    languages: ['English', 'Hindi', 'Kannada'],
   },
 ];
