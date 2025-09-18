@@ -12,7 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const LocalizedResourcesInputSchema = z.object({
+export const LocalizedResourcesInputSchema = z.object({
   region: z
     .string()
     .describe('The region or locality of the student (e.g., "rural Bihar", "semi-urban Punjab").'),
