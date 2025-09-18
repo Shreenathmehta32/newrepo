@@ -58,7 +58,7 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
             
             if (userDoc.exists()) {
                 const userData = userDoc.data();
-                const lastCheckIn = userData.lastCheckIn?.toDate();
+                const lastCheckIn = userData.lastCheckIn ? userData.lastCheckIn.toDate() : null;
 
                 // If user has already checked in today for points/streak, do not update gamification stats.
                 if (lastCheckIn && isSameDay(now, lastCheckIn)) {
