@@ -5,12 +5,12 @@ import { getAuth } from "firebase/auth";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyDqEu-wn1St8Rcc0B7pPq89G3rn51jm9AM",
+  authDomain: "studio-5335541692-4652e.firebaseapp.com",
+  projectId: "studio-5335541692-4652e",
+  storageBucket: "studio-5335541692-4652e.firebasestorage.app",
+  messagingSenderId: "436107358322",
+  appId: "1:436107358322:web:9b43a2a43bc36bdedcd2eb",
 };
 
 // Initialize Firebase
