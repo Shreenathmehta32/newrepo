@@ -91,6 +91,7 @@ export type DiaryEntry = {
 export const DiaryEntrySchema = z.object({
     studentId: z.string(),
     content: z.string().min(1, 'Content cannot be empty.'),
+    mood: z.string().min(1, 'Please select a mood.'),
 });
 
 
@@ -110,3 +111,18 @@ export const ChatbotOutputSchema = z.object({
   response: z.string(),
 });
 export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;
+
+export type Badge = {
+  id: string;
+  name: string;
+  description: string;
+  condition: (data: { streak: number, points: number, entryCount: number }) => boolean;
+}
+
+export type UserProfile = {
+    id: string;
+    streak: number;
+    points: number;
+    badges: string[];
+    lastCheckIn: Date | null;
+}

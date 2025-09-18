@@ -16,6 +16,9 @@ import {
   Users,
   BookUser,
   Bot,
+  Trophy,
+  Flame,
+  Star,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -23,6 +26,75 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/use-translation";
+import { useEffect, useState } from "react";
+import { UserProfile } from "@/lib/definitions";
+import { getUserProfile } from "./diary/actions";
+import { Skeleton } from "@/components/ui/skeleton";
+
+function GamificationStatus() {
+  const { t } = useTranslation();
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchProfile() {
+      setLoading(true);
+      const userProfile = await getUserProfile();
+      setProfile(userProfile);
+      setLoading(false);
+    }
+    fetchProfile();
+  }, []);
+
+  if (loading) {
+    return <Skeleton className="h-24 w-full" />
+  }
+
+  if (!profile || profile.streak === 0) {
+    return (
+      <Card className="bg-primary/10">
+        <CardHeader>
+          <CardTitle className="font-headline">{t('Start Your Journey')}</CardTitle>
+          <CardDescription>{t('Check in with your mood today to begin your streak.')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+           <Button asChild>
+              <Link href="/diary">{t('Make Your First Entry')}</Link>
+           </Button>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <Card className="bg-gradient-to-br from-primary/10 to-amber-50">
+      <CardHeader>
+        <CardTitle className="font-headline">{t('Your Progress')}</CardTitle>
+        <CardDescription>{t("Keep up the great work on your wellness journey!")}</CardDescription>
+      </CardHeader>
+      <CardContent className="flex items-center justify-around text-center">
+        <div className="flex flex-col items-center">
+          <div className="flex items-center gap-2 text-3xl font-bold text-orange-500">
+            <Flame className="w-7 h-7" /> {profile.streak}
+          </div>
+          <p className="text-sm text-muted-foreground">{t('Day Streak')}</p>
+        </div>
+         <div className="flex flex-col items-center">
+          <div className="flex items-center gap-2 text-3xl font-bold text-amber-500">
+            <Star className="w-7 h-7" /> {profile.points}
+          </div>
+          <p className="text-sm text-muted-foreground">{t('Points')}</p>
+        </div>
+         <div className="flex flex-col items-center">
+          <div className="flex items-center gap-2 text-3xl font-bold text-blue-500">
+            <Trophy className="w-7 h-7" /> {profile.badges.length}
+          </div>
+          <p className="text-sm text-muted-foreground">{t('Badges')}</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
 
 export default function DashboardPage() {
   const { t } = useTranslation();
@@ -141,6 +213,11 @@ export default function DashboardPage() {
             </Button>
           </div>
         </div>
+      </section>
+
+      {/* Gamification Status Section */}
+      <section>
+        <GamificationStatus />
       </section>
 
       {/* How It Works Section */}

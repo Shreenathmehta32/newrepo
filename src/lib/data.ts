@@ -1,5 +1,6 @@
+
 import { BrainCircuit, Briefcase, HeartHandshake, Smile, Users } from "lucide-react";
-import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion, Doctor, Volunteer } from './definitions';
+import type { Resource, ForumChannel, ForumPost, ForumComment, ScreeningQuestion, Doctor, Volunteer, Badge } from './definitions';
 
 export const resources: Resource[] = [
   {
@@ -204,4 +205,32 @@ export const volunteers: Volunteer[] = [
     specializations: ['Academic Pressure', 'Goal Setting', 'Motivation'],
     languages: ['English', 'Hindi', 'Kannada'],
   },
+];
+
+
+export const allBadges: Badge[] = [
+    {
+        id: 'first-check-in',
+        name: 'First Step',
+        description: 'You made your first check-in!',
+        condition: ({ entryCount }) => entryCount === 1,
+    },
+    {
+        id: '3-day-streak',
+        name: 'Consistent Mind',
+        description: 'You\'ve checked in for 3 days in a row!',
+        condition: ({ streak }) => streak === 3,
+    },
+    {
+        id: '7-day-streak',
+        name: 'Mindful Week',
+        description: 'You\'ve checked in for 7 days in a row!',
+        condition: ({ streak }) => streak === 7,
+    },
+    {
+        id: '100-points',
+        name: 'Point Collector',
+        description: 'You\'ve earned your first 100 points!',
+        condition: ({ points }) => points >= 100,
+    },
 ];

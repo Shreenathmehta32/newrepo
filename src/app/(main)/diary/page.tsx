@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useState, useActionState } from 'react';
+import { useEffect, useState, useActionState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -15,13 +15,27 @@ import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from '@/hooks/use-translation';
 import { DiaryEntry } from '@/lib/definitions';
 import { saveDiaryEntry, getDiaryEntries } from './actions';
-import { AlertCircle, BookUser, Loader2 } from 'lucide-react';
+import { AlertCircle, BookUser, Loader2, Smile, Frown, Meh, SmilePlus, Angry } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+
+const moods = [
+  { name: 'Happy', icon: SmilePlus },
+  { name: 'Good', icon: Smile },
+  { name: 'Okay', icon: Meh },
+  { name: 'Sad', icon: Frown },
+  { name: 'Angry', icon: Angry },
+];
 
 export default function DiaryPage() {
   const { t } = useTranslation();
+  const { toast } = useToast();
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
   const [formState, formAction] = useActionState(saveDiaryEntry, { error: null, success: false });
   
   useEffect(() => {
@@ -36,16 +50,37 @@ export default function DiaryPage() {
 
   useEffect(() => {
     if (formState.success) {
-      // Refresh entries after successful submission
       async function loadEntries() {
         const fetchedEntries = await getDiaryEntries();
         setEntries(fetchedEntries);
       }
       loadEntries();
-      // Reset the textarea if needed, assuming the form action clears it on success
-    }
-  }, [formState.success]);
+      formRef.current?.reset();
+      setSelectedMood(null);
 
+      toast({
+        title: t("Entry Saved!"),
+        description: t("Great job checking in with yourself today."),
+      });
+      
+      if (formState.newBadges && formState.newBadges.length > 0) {
+        setTimeout(() => {
+          formState.newBadges?.forEach(badgeName => {
+            toast({
+              title: t("New Badge Unlocked!"),
+              description: `${t("You've earned the")} ${t(badgeName)} ${t("badge")}.`,
+              className: "bg-amber-100 border-amber-300",
+            });
+          });
+        }, 500);
+      }
+    }
+  }, [formState.success, formState.newBadges, t, toast]);
+  
+  const getMoodIcon = (mood?: string) => {
+    const moodData = moods.find(m => m.name === mood);
+    return moodData ? <moodData.icon className="w-5 h-5 mr-2" /> : null;
+  }
 
   return (
     <div className="flex flex-col gap-8">
@@ -60,12 +95,29 @@ export default function DiaryPage() {
       </div>
 
       <Card>
-        <form action={formAction}>
+        <form action={formAction} ref={formRef}>
           <CardHeader>
             <CardTitle>{t('New Entry')}</CardTitle>
-            <CardDescription>{t("What's on your mind today?")}</CardDescription>
+            <CardDescription>{t("What's on your mind today? First, how are you feeling?")}</CardDescription>
           </CardHeader>
           <CardContent>
+            <div className="mb-4">
+              <input type="hidden" name="mood" value={selectedMood ?? ''} />
+              <div className="flex justify-center gap-2 md:gap-4 flex-wrap">
+                {moods.map(mood => (
+                  <Button
+                    key={mood.name}
+                    type="button"
+                    variant={selectedMood === mood.name ? 'default' : 'outline'}
+                    onClick={() => setSelectedMood(mood.name)}
+                    className={cn("flex-col h-auto p-3 transition-transform duration-200 hover:scale-105", selectedMood === mood.name ? "bg-primary text-primary-foreground" : "")}
+                  >
+                    <mood.icon className="w-8 h-8 mb-1" />
+                    <span className="text-xs">{t(mood.name)}</span>
+                  </Button>
+                ))}
+              </div>
+            </div>
             <Textarea
               name="content"
               placeholder={t('Write your thoughts here...')}
@@ -77,7 +129,7 @@ export default function DiaryPage() {
             )}
           </CardContent>
           <CardFooter>
-            <Button type="submit">{t('Save Entry')}</Button>
+            <Button type="submit" disabled={!selectedMood}>{t('Save Entry')}</Button>
           </CardFooter>
         </form>
       </Card>
@@ -101,7 +153,10 @@ export default function DiaryPage() {
             entries.map((entry) => (
             <Card key={entry.id}>
                 <CardHeader>
-                    <CardTitle className="text-lg">{new Date(entry.date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</CardTitle>
+                    <CardTitle className="text-lg flex items-center">
+                        {entry.mood && getMoodIcon(entry.mood)}
+                        {new Date(entry.date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </CardTitle>
                     <CardDescription>{entry.time}</CardDescription>
                 </CardHeader>
                 <CardContent>

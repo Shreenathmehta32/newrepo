@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser, Bot } from "lucide-react";
+import { ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser, Bot, Trophy } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -35,6 +35,7 @@ export function MainNav() {
     { href: "/consultation", label: t("Consultation"), icon: Video },
     { href: "/volunteers", label: t("Volunteers"), icon: Users },
     { href: "/diary", label: t("Private Diary"), icon: BookUser },
+    { href: "/achievements", label: t("Achievements"), icon: Trophy },
   ];
   
   const renderUserSection = () => {
