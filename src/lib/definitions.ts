@@ -1,3 +1,5 @@
+
+import { z } from "zod";
 export type Resource = {
   id: string;
   title: string;
@@ -65,3 +67,14 @@ export type Volunteer = {
   specializations: string[];
   languages: string[];
 };
+
+export const LocalizedResourcesInputSchema = z.object({
+  region: z
+    .string()
+    .describe('The region or locality of the student (e.g., "rural Bihar", "semi-urban Punjab").'),
+  language: z
+    .string()
+    .describe('The preferred language of the student (e.g., "Hindi", "Punjabi").'),
+  query: z.string().describe('The user query or request for resources.'),
+});
+export type LocalizedResourcesInput = z.infer<typeof LocalizedResourcesInputSchema>;

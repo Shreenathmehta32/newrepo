@@ -1,4 +1,5 @@
 
+
 'use server';
 /**
  * @fileOverview A conversational AI flow for the Manas Saathi chatbot.
@@ -10,7 +11,8 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { getLocalizedResources, LocalizedResourcesInputSchema } from './ai-resource-localization';
+import { getLocalizedResources } from './ai-resource-localization';
+import { LocalizedResourcesInputSchema } from '@/lib/definitions';
 
 const ChatbotInputSchema = z.object({
   query: z.string().describe('The student\'s message to the chatbot.'),

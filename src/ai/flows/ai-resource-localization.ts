@@ -1,3 +1,4 @@
+
 // src/ai/flows/ai-resource-localization.ts
 'use server';
 
@@ -11,17 +12,8 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { LocalizedResourcesInput, LocalizedResourcesInputSchema } from '@/lib/definitions';
 
-export const LocalizedResourcesInputSchema = z.object({
-  region: z
-    .string()
-    .describe('The region or locality of the student (e.g., "rural Bihar", "semi-urban Punjab").'),
-  language: z
-    .string()
-    .describe('The preferred language of the student (e.g., "Hindi", "Punjabi").'),
-  query: z.string().describe('The user query or request for resources.'),
-});
-export type LocalizedResourcesInput = z.infer<typeof LocalizedResourcesInputSchema>;
 
 const LocalizedResourcesOutputSchema = z.object({
   resources: z
