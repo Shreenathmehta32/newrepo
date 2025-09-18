@@ -56,7 +56,7 @@ export function MainNav() {
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
           <Bot className="w-8 h-8 text-primary" />
-          <h1 className="text-xl font-headline font-semibold">Manas Saathi</h1>
+          <h1 className="text-xl font-headline font-semibold">HopeLine</h1>
         </Link>
       </SidebarHeader>
       <SidebarContent className="p-2">

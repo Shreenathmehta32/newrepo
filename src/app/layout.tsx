@@ -19,7 +19,7 @@ const fontPTSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Manas Saathi',
+  title: 'HopeLine',
   description: 'A mental health support portal for Indian college students.',
 };
 

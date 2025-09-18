@@ -132,7 +132,7 @@ export default function DashboardPage() {
               {t("Your Confidential Space")} <br /> {t("for Mental Wellness")}
             </h1>
             <p className="mt-2 lg:mt-4 max-w-lg mx-auto md:mx-0 text-md lg:text-lg text-foreground/80">
-              {t("Manas Saathi provides Indian college students with accessible and anonymous tools to navigate mental health challenges.")}
+              {t("HopeLine provides Indian college students with accessible and anonymous tools to navigate mental health challenges.")}
             </p>
             <Button asChild size="lg" className="mt-6 animate-pulse">
               <Link href="/chatbot">

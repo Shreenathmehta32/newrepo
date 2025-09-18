@@ -2,7 +2,7 @@
 
 'use server';
 /**
- * @fileOverview A conversational AI flow for the Manas Saathi chatbot with high-risk escalation.
+ * @fileOverview A conversational AI flow for the HopeLine chatbot with high-risk escalation.
  *
  * - `getChatbotResponse` - A function that provides empathetic and helpful responses.
  * - `ChatbotInput` - The input type for the `getChatbotResponse` function.
