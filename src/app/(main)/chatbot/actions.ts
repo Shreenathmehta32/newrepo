@@ -1,5 +1,7 @@
+
 'use server';
-import { chatbot, ChatbotInputSchema, ChatbotInput, ChatbotOutput } from '@/ai/flows/ai-chatbot-flow';
+import { chatbot } from '@/ai/flows/ai-chatbot-flow';
+import { ChatbotInputSchema, ChatbotInput, ChatbotOutput } from '@/lib/definitions';
 
 type State = {
     messages: {

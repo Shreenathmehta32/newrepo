@@ -92,3 +92,21 @@ export const DiaryEntrySchema = z.object({
     studentId: z.string(),
     content: z.string().min(1, 'Content cannot be empty.'),
 });
+
+
+// Chatbot Schemas
+export const ChatbotInputSchema = z.object({
+  message: z.string(),
+  history: z.array(z.object({
+    role: z.enum(['user', 'model']),
+    content: z.string(),
+  })).optional(),
+  region: z.string().optional(),
+  language: z.string().optional(),
+});
+export type ChatbotInput = z.infer<typeof ChatbotInputSchema>;
+
+export const ChatbotOutputSchema = z.object({
+  response: z.string(),
+});
+export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;

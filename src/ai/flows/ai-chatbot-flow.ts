@@ -1,15 +1,16 @@
+
 'use server';
 /**
  * @fileOverview A comprehensive mental health AI chatbot flow for HopeLine.
  *
  * - `chatbot` - The primary function that handles user interactions.
- * - `ChatbotInput` - The input type for the chatbot function.
- * - `ChatbotOutput` - The return type for the chatbot function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { getLocalizedResources } from './ai-resource-localization';
+import { ChatbotInputSchema, ChatbotInput, ChatbotOutputSchema, ChatbotOutput } from '@/lib/definitions';
+
 
 // Define schemas for tool inputs and outputs
 const ScheduleUrgentAppointmentInputSchema = z.object({
@@ -41,22 +42,6 @@ const scheduleUrgentAppointment = ai.defineTool(
   }
 );
 
-// Define main chatbot input and output schemas
-export const ChatbotInputSchema = z.object({
-  message: z.string(),
-  history: z.array(z.object({
-    role: z.enum(['user', 'model']),
-    content: z.string(),
-  })).optional(),
-  region: z.string().optional(),
-  language: z.string().optional(),
-});
-export type ChatbotInput = z.infer<typeof ChatbotInputSchema>;
-
-export const ChatbotOutputSchema = z.object({
-  response: z.string(),
-});
-export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;
 
 // Define the main prompt for the chatbot
 const chatbotPrompt = ai.definePrompt({
@@ -79,10 +64,11 @@ You MUST NOT provide medical advice, diagnosis, or treatment. Always suggest the
 If asked about your identity, you are "HopeLine," an AI assistant.
 The user's current region is {{region}} and preferred language is {{language}}. Use this context when calling tools.`,
   prompt: `{{{message}}}`,
+  model: 'googleai/gemini-1.5-flash',
 });
 
 // Define the main chatbot flow
-export const chatbotFlow = ai.defineFlow(
+const chatbotFlow = ai.defineFlow(
   {
     name: 'chatbotFlow',
     inputSchema: ChatbotInputSchema,
@@ -92,7 +78,7 @@ export const chatbotFlow = ai.defineFlow(
     const { message, history = [], region = 'India', language = 'English' } = input;
     
     const llmResponse = await ai.generate({
-      model: 'googleai/gemini-1.5-flash',
+      model: chatbotPrompt.config.model,
       prompt: { message, region, language },
       system: chatbotPrompt.config.system,
       tools: [getLocalizedResources, scheduleUrgentAppointment],
@@ -127,7 +113,7 @@ export const chatbotFlow = ai.defineFlow(
         );
 
         const followUpResponse = await ai.generate({
-            model: 'googleai/gemini-1.5-flash',
+            model: chatbotPrompt.config.model,
             system: chatbotPrompt.config.system,
             tools: [getLocalizedResources, scheduleUrgentAppointment],
             history: [
