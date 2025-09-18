@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser } from "lucide-react";
+import { ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser, Bot } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -28,6 +28,7 @@ export function MainNav() {
 
   const navItems = [
     { href: "/", label: t("Dashboard"), icon: Home },
+    { href: "/chatbot", label: t("AI Chatbot"), icon: Bot },
     { href: "/resources", label: t("Resources"), icon: Library },
     { href: "/screening", label: t("Screening"), icon: ClipboardCheck },
     { href: "/forum", label: t("Forum"), icon: MessagesSquare },

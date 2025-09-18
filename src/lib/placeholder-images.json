@@ -36,6 +36,12 @@
       "description": "Illustration for the private diary feature.",
       "imageUrl": "https://picsum.photos/seed/107/600/400",
       "imageHint": "writing journal"
+    },
+    {
+      "id": "dashboard-chatbot",
+      "description": "Illustration for the AI chatbot feature.",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "robot chat"
     }
   ]
 }

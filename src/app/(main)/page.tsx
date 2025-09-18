@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Users,
   BookUser,
+  Bot,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -28,6 +29,13 @@ export default function DashboardPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === "hero-image");
 
   const features = [
+    {
+      title: t("AI Chatbot"),
+      description: t("Talk to an empathetic AI assistant anytime you need to talk."),
+      href: "/chatbot",
+      icon: Bot,
+      imgId: "dashboard-chatbot",
+    },
     {
       title: t("Resource Library"),
       description: t("Explore articles, videos, and guides for mental wellness."),
