@@ -12,8 +12,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
-import { auth } from '@/lib/firebase';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -32,19 +30,8 @@ export default function SignupPage() {
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      toast({
-        title: "Account Created!",
-        description: "You have been successfully signed up.",
-      });
-      router.push('/');
-    } catch (error: any) {
-      setError(error.message);
-    } finally {
-      setLoading(false);
-    }
+    setError("Sign-up is currently disabled.");
+    setLoading(false);
   };
 
   return (
@@ -59,7 +46,7 @@ export default function SignupPage() {
                {error && (
                 <Alert variant="destructive">
                   <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Sign-up Failed</AlertTitle>
+                  <AlertTitle>Sign-up Unavailable</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}

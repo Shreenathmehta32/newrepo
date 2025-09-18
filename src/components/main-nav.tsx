@@ -4,9 +4,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Video, LogIn, UserPlus, LogOut } from "lucide-react";
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 
 import { cn } from "@/lib/utils";
 import {
@@ -30,7 +27,11 @@ export function MainNav() {
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useTranslation();
-  const [user, loading, error] = useAuthState(auth);
+  
+  // Hardcoded user state for UI demonstration
+  const user = null;
+  const loading = false;
+
 
   const navItems = [
     { href: "/", label: t("Dashboard"), icon: Home },
@@ -42,7 +43,7 @@ export function MainNav() {
   ];
   
   const handleSignOut = async () => {
-    await signOut(auth);
+    // Sign out logic would go here
     router.push('/login');
   };
 
@@ -64,11 +65,11 @@ export function MainNav() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Avatar>
-              <AvatarImage src={user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`} />
-              <AvatarFallback>{user.email?.charAt(0).toUpperCase()}</AvatarFallback>
+              <AvatarImage src={(user as any).photoURL || `https://i.pravatar.cc/150?u=${(user as any).uid}`} />
+              <AvatarFallback>{(user as any).email?.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground truncate">{user.displayName || user.email}</span>
+              <span className="text-sm font-semibold text-foreground truncate">{(user as any).displayName || (user as any).email}</span>
             </div>
           </div>
           <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out">
