@@ -1,8 +1,7 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useFormState } from 'react-dom';
+import { useEffect, useState, useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,7 +22,7 @@ export default function DiaryPage() {
   const { t } = useTranslation();
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [formState, formAction] = useFormState(saveDiaryEntry, { error: '' });
+  const [formState, formAction] = useActionState(saveDiaryEntry, { error: null, success: false });
   
   useEffect(() => {
     async function loadEntries() {

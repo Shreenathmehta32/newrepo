@@ -35,7 +35,7 @@ export async function saveDiaryEntry(prevState: State, formData: FormData): Prom
     });
     
     revalidatePath('/diary');
-    return { success: true };
+    return { success: true, error: null };
 
   } catch (e) {
     console.error('Firestore save error:', e);
