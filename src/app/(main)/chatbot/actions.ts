@@ -9,7 +9,7 @@ const ChatInputSchema = z.object({
   region: z.string().min(1, "Region is required."),
   language: z.string().min(1, "Language is required."),
   history: z.array(z.object({
-    role: z.enum(["user", "assistant"]),
+    role: z.enum(["user", "assistant", "system"]),
     content: z.string(),
   }))
 });

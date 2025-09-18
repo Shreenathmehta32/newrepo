@@ -48,7 +48,7 @@ export function ChatInterface() {
     const [isListening, setIsListening] = useState(false);
     const [query, setQuery] = useState("");
     
-    const [formState, formAction] = useActionState(getBotResponse, {});
+    const [formState, formAction] = useActionState(getBotResponse, {response: undefined, error: undefined});
     const [isPending, startTransition] = useTransition();
 
     const formRef = useRef<HTMLFormElement>(null);
@@ -80,7 +80,7 @@ export function ChatInterface() {
             speak(errorContent);
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [formState, t]);
+    }, [formState]);
     
     useEffect(() => {
         if (scrollAreaRef.current) {

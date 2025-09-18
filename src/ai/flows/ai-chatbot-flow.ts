@@ -102,7 +102,6 @@ export async function getChatbotResponse(
 const chatbotPrompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: { schema: ChatbotInputSchema },
-  output: { schema: ChatbotOutputSchema },
   tools: [findResourcesTool, scheduleUrgentAppointment, notifyVolunteerDashboard],
   model: 'googleai/gemini-1.5-flash',
   prompt: `You are HopeLine, a mental health support assistant for Indian college students. Your primary duty is to keep students safe and escalate critical cases.
@@ -143,7 +142,14 @@ const chatbotFlow = ai.defineFlow(
     outputSchema: ChatbotOutputSchema,
   },
   async (input) => {
-    const { output } = await chatbotPrompt(input);
-    return output!;
+    const response = await ai.generate({
+        prompt: chatbotPrompt,
+        model: 'googleai/gemini-1.5-flash',
+        history: input.history.map(m => ({role: m.role, parts: [{text: m.content}]})),
+        input,
+        tools: [findResourcesTool, scheduleUrgentAppointment, notifyVolunteerDashboard],
+    });
+    
+    return { response: response.text };
   }
 );
