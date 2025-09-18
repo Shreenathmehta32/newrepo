@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -29,6 +30,18 @@
       "description": "A supportive and calm image for the hero section.",
       "imageUrl": "https://picsum.photos/seed/105/1200/600",
       "imageHint": "calm nature"
+    },
+    {
+      "id": "dashboard-volunteers",
+      "description": "Illustration for connecting with volunteers.",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "people talking"
+    },
+    {
+      "id": "dashboard-diary",
+      "description": "Illustration for the private diary feature.",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "writing journal"
     }
   ]
 }

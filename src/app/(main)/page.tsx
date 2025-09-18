@@ -15,6 +15,7 @@ import {
   MessagesSquare,
   ArrowRight,
   Users,
+  BookUser,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -55,6 +56,20 @@ export default function DashboardPage() {
       href: "/forum",
       icon: MessagesSquare,
       imgId: "dashboard-forum",
+    },
+    {
+      title: t("Connect with Volunteers"),
+      description: t("Talk to a trained peer supporter who is here to listen."),
+      href: "/volunteers",
+      icon: Users,
+      imgId: "dashboard-volunteers",
+    },
+    {
+      title: t("Private Diary"),
+      description: t("A secure and private space for your thoughts."),
+      href: "/diary",
+      icon: BookUser,
+      imgId: "dashboard-diary",
     },
   ];
 
@@ -161,7 +176,7 @@ export default function DashboardPage() {
         <p className="mt-2 text-muted-foreground text-center max-w-2xl mx-auto">
           {t("A suite of tools designed to provide support, knowledge, and connection on your mental wellness journey.")}
         </p>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2 mt-8">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-8">
           {features.map((feature) => {
             const placeholder = PlaceHolderImages.find(
               (p) => p.id === feature.imgId
@@ -245,5 +260,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
