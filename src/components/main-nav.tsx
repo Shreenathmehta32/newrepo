@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Video } from "lucide-react";
+import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Video, LogIn, UserPlus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -34,6 +34,9 @@ export function MainNav() {
     { href: "/forum", label: t("Forum"), icon: MessagesSquare },
     { href: "/consultation", label: t("Consultation"), icon: Video },
   ];
+  
+  // A mock auth state. In a real app, this would come from an auth provider.
+  const isSignedIn = false;
 
   return (
     <Sidebar>
@@ -73,21 +76,40 @@ export function MainNav() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex items-center justify-between gap-3 p-2">
-          <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarImage src="https://i.pravatar.cc/150?u=student" />
-              <AvatarFallback>S</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground">{t("Student User")}</span>
-              <span className="text-xs text-muted-foreground">{t("Anonymous Mode")}</span>
+        <div className="flex flex-col gap-2 p-2">
+          {isSignedIn ? (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Avatar>
+                  <AvatarImage src="https://i.pravatar.cc/150?u=student" />
+                  <AvatarFallback>S</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold text-foreground">{t("Student User")}</span>
+                  <span className="text-xs text-muted-foreground">{t("Anonymous Mode")}</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+               <Button variant="outline" asChild>
+                  <Link href="/login">
+                    <LogIn className="mr-2 h-4 w-4" />
+                    {t('Sign In')}
+                  </Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/signup">
+                     <UserPlus className="mr-2 h-4 w-4" />
+                    {t('Sign Up')}
+                  </Link>
+                </Button>
+            </div>
+          )}
+           <div className="flex items-center justify-center gap-2">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
         </div>
       </SidebarFooter>
     </Sidebar>
