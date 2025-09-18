@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser } from "lucide-react";
+import { ClipboardCheck, Home, Library, MessagesSquare, ShieldAlert, Users, Video, BookUser } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -28,7 +28,6 @@ export function MainNav() {
 
   const navItems = [
     { href: "/", label: t("Dashboard"), icon: Home },
-    { href: "/chatbot", label: t("AI Chatbot"), icon: Bot },
     { href: "/resources", label: t("Resources"), icon: Library },
     { href: "/screening", label: t("Screening"), icon: ClipboardCheck },
     { href: "/forum", label: t("Forum"), icon: MessagesSquare },
@@ -55,7 +54,9 @@ export function MainNav() {
     <Sidebar>
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
-          <Bot className="w-8 h-8 text-primary" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-8 h-8 text-primary">
+            <path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m42.44 153.33a8 8 0 0 1-11.32 0L128 146.06l-31.12 31.27a8 8 0 0 1-11.32-11.32l31.27-31.12l-31.27-31.12a8 8 0 0 1 11.32-11.32L128 123.42l31.12-31.27a8 8 0 0 1 11.32 11.32L139.42 128l31.27 31.12a8 8 0 0 1-.25 11.21"/>
+          </svg>
           <h1 className="text-xl font-headline font-semibold">HopeLine</h1>
         </Link>
       </SidebarHeader>

@@ -2,12 +2,6 @@
 {
   "placeholderImages": [
     {
-      "id": "dashboard-chatbot",
-      "description": "AI Chatbot illustration",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
-      "imageHint": "chatbot support"
-    },
-    {
       "id": "dashboard-resources",
       "description": "Resource library illustration",
       "imageUrl": "https://picsum.photos/seed/102/600/400",

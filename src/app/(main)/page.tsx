@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Bot,
   ClipboardCheck,
   Library,
   MessagesSquare,
@@ -29,13 +28,6 @@ export default function DashboardPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === "hero-image");
 
   const features = [
-    {
-      title: t("AI First-Aid Chatbot"),
-      description: t("Get instant, anonymous support and self-help strategies 24/7."),
-      href: "/chatbot",
-      icon: Bot,
-      imgId: "dashboard-chatbot",
-    },
     {
       title: t("Resource Library"),
       description: t("Explore articles, videos, and guides for mental wellness."),
@@ -80,9 +72,9 @@ export default function DashboardPage() {
       description: t("Use our confidential screening tools to understand your current emotional state."),
     },
     {
-      icon: Bot,
+      icon: Library,
       title: t("Get Guidance"),
-      description: t("Chat with our AI for immediate, personalized first-aid and resource suggestions."),
+      description: t("Explore our resource library for self-help guides and information."),
     },
     {
       icon: Users,
@@ -93,7 +85,7 @@ export default function DashboardPage() {
 
   const testimonials = [
     {
-      quote: t("The AI chatbot gave me practical advice when I was feeling really anxious at 2 AM. It felt good to have somewhere to turn."),
+      quote: t("The resources helped me understand what I was going through. It was a great first step."),
       author: t("Ananya, 2nd Year Engineering"),
       avatar: "https://i.pravatar.cc/150?u=ananya",
     },
@@ -134,9 +126,9 @@ export default function DashboardPage() {
             <p className="mt-2 lg:mt-4 max-w-lg mx-auto md:mx-0 text-md lg:text-lg text-foreground/80">
               {t("HopeLine provides Indian college students with accessible and anonymous tools to navigate mental health challenges.")}
             </p>
-            <Button asChild size="lg" className="mt-6 animate-pulse">
-              <Link href="/chatbot">
-                {t("Talk to AI Assistant")} <ArrowRight />
+            <Button asChild size="lg" className="mt-6">
+              <Link href="/resources">
+                {t("Explore Resources")} <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -249,11 +241,11 @@ export default function DashboardPage() {
           {t("Ready to Take the First Step?")}
         </h2>
         <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
-          {t("Our AI assistant is available 24/7 to provide a listening ear and guide you towards the right resources.")}
+          {t("Our community forum and resource library are available to you 24/7.")}
         </p>
         <Button asChild size="lg" className="mt-6">
-          <Link href="/chatbot">
-            {t("Start a Confidential Chat")} <ArrowRight />
+          <Link href="/forum">
+            {t("Join the Community")} <ArrowRight />
           </Link>
         </Button>
       </section>
