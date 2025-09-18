@@ -78,3 +78,17 @@ export const LocalizedResourcesInputSchema = z.object({
   query: z.string().describe('The user query or request for resources.'),
 });
 export type LocalizedResourcesInput = z.infer<typeof LocalizedResourcesInputSchema>;
+
+export type DiaryEntry = {
+    id: string;
+    studentId: string;
+    date: string;
+    time: string;
+    content: string;
+    mood?: string;
+};
+
+export const DiaryEntrySchema = z.object({
+    studentId: z.string(),
+    content: z.string().min(1, 'Content cannot be empty.'),
+});
