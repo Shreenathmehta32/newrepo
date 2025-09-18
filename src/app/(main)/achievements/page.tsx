@@ -4,7 +4,6 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getUserProfile } from '@/app/(main)/diary/actions';
 import { UserProfile, Badge as BadgeType } from '@/lib/definitions';
 import { allBadges } from '@/lib/data';
 import { Award, Lock, Trophy } from 'lucide-react';
@@ -34,9 +33,20 @@ export default function AchievementsPage() {
   useEffect(() => {
     const fetchProfile = async () => {
       setIsLoading(true);
-      const profile = await getUserProfile();
-      setUserProfile(profile);
-      setIsLoading(false);
+      try {
+        const response = await fetch('/api/user/profile');
+        if (response.ok) {
+          const profile = await response.json();
+          setUserProfile(profile);
+        } else {
+          setUserProfile(null);
+        }
+      } catch (error) {
+        console.error("Failed to fetch user profile:", error);
+        setUserProfile(null);
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchProfile();
   }, []);

@@ -1,23 +1,19 @@
 
 'use client';
 
-import { useEffect, useState, useActionState, useRef } from 'react';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { useTranslation } from '@/hooks/use-translation';
+import { DiaryEntry } from '@/lib/definitions';
+import { AlertCircle, BookUser, Loader2, Smile, Frown, Meh, SmilePlus, Angry } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
-import { useTranslation } from '@/hooks/use-translation';
-import { DiaryEntry } from '@/lib/definitions';
-import { saveDiaryEntry, getDiaryEntries } from './actions';
-import { AlertCircle, BookUser, Loader2, Smile, Frown, Meh, SmilePlus, Angry } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { cn } from '@/lib/utils';
+import { DiaryForm } from '@/components/diary-form';
 import { useToast } from '@/hooks/use-toast';
 
 const moods = [
@@ -30,42 +26,38 @@ const moods = [
 
 export default function DiaryPage() {
   const { t } = useTranslation();
-  const { toast } = useToast();
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
-  const formRef = useRef<HTMLFormElement>(null);
+  const [lastFetch, setLastFetch] = useState(0);
+  const { toast } = useToast();
 
-  const [formState, formAction] = useActionState(saveDiaryEntry, { error: null, success: false });
-  
   useEffect(() => {
     async function loadEntries() {
         setIsLoading(true);
-        const fetchedEntries = await getDiaryEntries();
-        setEntries(fetchedEntries);
-        setIsLoading(false);
+        try {
+            const response = await fetch('/api/diary');
+            if (response.ok) {
+                const fetchedEntries = await response.json();
+                setEntries(fetchedEntries);
+            }
+        } catch (error) {
+            console.error("Failed to fetch diary entries:", error);
+        } finally {
+            setIsLoading(false);
+        }
     }
     loadEntries();
-  }, []);
-
-  useEffect(() => {
-    if (formState.success) {
-      async function loadEntries() {
-        const fetchedEntries = await getDiaryEntries();
-        setEntries(fetchedEntries);
-      }
-      loadEntries();
-      formRef.current?.reset();
-      setSelectedMood(null);
-
+  }, [lastFetch]);
+  
+  const handleEntrySaved = (newBadges?: string[]) => {
+      setLastFetch(Date.now());
       toast({
         title: t("Entry Saved!"),
         description: t("Great job checking in with yourself today."),
       });
-      
-      if (formState.newBadges && formState.newBadges.length > 0) {
+      if (newBadges && newBadges.length > 0) {
         setTimeout(() => {
-          formState.newBadges?.forEach(badgeName => {
+          newBadges?.forEach(badgeName => {
             toast({
               title: t("New Badge Unlocked!"),
               description: `${t("You've earned the")} ${t(badgeName)} ${t("badge")}.`,
@@ -74,9 +66,8 @@ export default function DiaryPage() {
           });
         }, 500);
       }
-    }
-  }, [formState.success, formState.newBadges, t, toast]);
-  
+  }
+
   const getMoodIcon = (mood?: string) => {
     const moodData = moods.find(m => m.name === mood);
     return moodData ? <moodData.icon className="w-5 h-5 mr-2" /> : null;
@@ -94,45 +85,7 @@ export default function DiaryPage() {
         </p>
       </div>
 
-      <Card>
-        <form action={formAction} ref={formRef}>
-          <CardHeader>
-            <CardTitle>{t('New Entry')}</CardTitle>
-            <CardDescription>{t("What's on your mind today? First, how are you feeling?")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="mb-4">
-              <input type="hidden" name="mood" value={selectedMood ?? ''} />
-              <div className="flex justify-center gap-2 md:gap-4 flex-wrap">
-                {moods.map(mood => (
-                  <Button
-                    key={mood.name}
-                    type="button"
-                    variant={selectedMood === mood.name ? 'default' : 'outline'}
-                    onClick={() => setSelectedMood(mood.name)}
-                    className={cn("flex-col h-auto p-3 transition-transform duration-200 hover:scale-105", selectedMood === mood.name ? "bg-primary text-primary-foreground" : "")}
-                  >
-                    <mood.icon className="w-8 h-8 mb-1" />
-                    <span className="text-xs">{t(mood.name)}</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <Textarea
-              name="content"
-              placeholder={t('Write your thoughts here...')}
-              rows={6}
-              required
-            />
-            {formState?.error && (
-              <p className="text-sm font-medium text-destructive mt-2">{formState.error}</p>
-            )}
-          </CardContent>
-          <CardFooter>
-            <Button type="submit" disabled={!selectedMood}>{t('Save Entry')}</Button>
-          </CardFooter>
-        </form>
-      </Card>
+      <DiaryForm onEntrySaved={handleEntrySaved} />
       
       <div className="space-y-6">
         <h2 className="text-2xl font-headline font-bold">{t('Your Past Entries')}</h2>

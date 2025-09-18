@@ -125,4 +125,5 @@ export type UserProfile = {
     points: number;
     badges: string[];
     lastCheckIn: Date | null;
+    entryCount: number;
 }

@@ -28,7 +28,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "@/hooks/use-translation";
 import { useEffect, useState } from "react";
 import { UserProfile } from "@/lib/definitions";
-import { getUserProfile } from "./diary/actions";
 import { Skeleton } from "@/components/ui/skeleton";
 
 function GamificationStatus() {
@@ -39,9 +38,20 @@ function GamificationStatus() {
   useEffect(() => {
     async function fetchProfile() {
       setLoading(true);
-      const userProfile = await getUserProfile();
-      setProfile(userProfile);
-      setLoading(false);
+      try {
+        const response = await fetch('/api/user/profile');
+        if (response.ok) {
+            const data = await response.json();
+            setProfile(data);
+        } else {
+            setProfile(null);
+        }
+      } catch (error) {
+        console.error("Failed to fetch user profile:", error);
+        setProfile(null);
+      } finally {
+        setLoading(false);
+      }
     }
     fetchProfile();
   }, []);
