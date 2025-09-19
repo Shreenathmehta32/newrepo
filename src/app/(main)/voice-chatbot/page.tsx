@@ -4,11 +4,12 @@
 import { useEffect, useState, useRef, useActionState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Button } from '@/components/ui/button';
-import { Mic, MicOff, Square, Bot, Ear, EarOff } from 'lucide-react';
+import { Mic, Square, Bot, Ear, EarOff } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { continueVoiceConversation } from './actions';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Input } from '@/components/ui/input';
 
 // Check for browser support
 const isBrowserSupported = () =>
@@ -27,6 +28,8 @@ export default function VoiceChatbotPage() {
   const [formState, formAction, isPending] = useActionState(continueVoiceConversation, {});
 
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const startListening = () => {
     if (isListening || !recognitionRef.current) return;
@@ -84,9 +87,10 @@ export default function VoiceChatbotPage() {
       
       if (event.results[0].isFinal) {
         stopListening();
-        const formData = new FormData();
-        formData.append('message', currentTranscript);
-        formAction(formData);
+        if (inputRef.current && formRef.current) {
+          inputRef.current.value = currentTranscript;
+          formRef.current.requestSubmit();
+        }
       }
     };
 
@@ -184,6 +188,9 @@ export default function VoiceChatbotPage() {
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}
+             <form ref={formRef} action={formAction} className="hidden">
+                <Input name="message" ref={inputRef} />
+             </form>
         </CardContent>
       </Card>
       
