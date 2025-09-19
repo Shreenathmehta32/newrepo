@@ -4,12 +4,14 @@
 import { useEffect, useState, useRef, useActionState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Button } from '@/components/ui/button';
-import { Mic, Square, Bot, Ear, EarOff } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Mic, Square, Bot, Ear, EarOff, Settings } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { continueVoiceConversation } from './actions';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 // Check for browser support
 const isBrowserSupported = () =>
@@ -24,12 +26,43 @@ export default function VoiceChatbotPage() {
   const [status, setStatus] = useState<'idle' | 'listening' | 'processing' | 'speaking' | 'error'>('idle');
   const [transcript, setTranscript] = useState('');
   const [error, setError] = useState('');
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoice, setSelectedVoice] = useState<string | null>(null);
 
   const [formState, formAction, isPending] = useActionState(continueVoiceConversation, {});
 
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // === Voice Management ===
+  useEffect(() => {
+    const loadVoices = () => {
+        const availableVoices = window.speechSynthesis.getVoices();
+        // Filter for English voices for a cleaner selection
+        const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+        setVoices(englishVoices);
+
+        const storedVoice = localStorage.getItem('selectedVoiceURI');
+        if (storedVoice && englishVoices.some(v => v.voiceURI === storedVoice)) {
+            setSelectedVoice(storedVoice);
+        } else if (englishVoices.length > 0) {
+            // Set a default voice (prefer Indian, then US, then first available)
+            const defaultVoice = englishVoices.find(v => v.lang === 'en-IN') || englishVoices.find(v => v.lang === 'en-US') || englishVoices[0];
+            setSelectedVoice(defaultVoice.voiceURI);
+        }
+    };
+    
+    if (isBrowserSupported()) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, []);
+
+  const handleVoiceChange = (voiceURI: string) => {
+      setSelectedVoice(voiceURI);
+      localStorage.setItem('selectedVoiceURI', voiceURI);
+  }
 
   const startListening = () => {
     if (isListening || !recognitionRef.current) return;
@@ -53,9 +86,12 @@ export default function VoiceChatbotPage() {
 
   const speak = (text: string) => {
     const utterance = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    // Prefer an Indian English voice if available
-    utterance.voice = voices.find(v => v.lang === 'en-IN') || voices.find(v => v.lang === 'en-US') || voices[0];
+    const voiceToUse = voices.find(v => v.voiceURI === selectedVoice);
+    
+    if (voiceToUse) {
+        utterance.voice = voiceToUse;
+    }
+    
     utterance.pitch = 1;
     utterance.rate = 1;
     utterance.onstart = () => setStatus('speaking');
@@ -108,10 +144,7 @@ export default function VoiceChatbotPage() {
       }
     };
     
-    // Ensure voices are loaded for the speak function
-    window.speechSynthesis.getVoices();
-
-  }, [isListening]); // Rerunning on isListening is important to re-register onend
+  }, [isListening]);
 
    useEffect(() => {
     if (formState.response) {
@@ -192,6 +225,26 @@ export default function VoiceChatbotPage() {
                 <Input name="message" ref={inputRef} />
              </form>
         </CardContent>
+        <CardFooter className="flex-col gap-4 border-t pt-6">
+            <div className="w-full space-y-2">
+                <Label htmlFor="voice-select" className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Settings className="w-4 h-4"/>
+                    {t('Assistant Voice')}
+                </Label>
+                <Select onValueChange={handleVoiceChange} value={selectedVoice || ''}>
+                    <SelectTrigger id="voice-select" className="w-full">
+                        <SelectValue placeholder={t("Select a voice...")} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {voices.map(voice => (
+                            <SelectItem key={voice.voiceURI} value={voice.voiceURI}>
+                                {voice.name} ({voice.lang})
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+        </CardFooter>
       </Card>
       
     </div>
