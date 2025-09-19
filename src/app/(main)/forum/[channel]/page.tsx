@@ -16,16 +16,30 @@ import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+import { DialogClose } from "@radix-ui/react-dialog";
 
 export default function ForumChannelPage() {
   const { t } = useTranslation();
   const params = useParams<{ channel: string }>();
+  const { toast } = useToast();
   const channel = forumChannels.find((c) => c.id === params.channel);
   if (!channel) {
     notFound();
   }
 
   const posts = forumPosts.filter((p) => p.channelId === channel.id);
+  
+  const handleNewDiscussion = () => {
+      toast({
+        title: t('Discussion Posted'),
+        description: t('Your new discussion has been successfully posted.'),
+      });
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -42,10 +56,41 @@ export default function ForumChannelPage() {
       </div>
 
       <div className="flex justify-end">
-        <Button>
-          <PenSquare className="mr-2 h-4 w-4" />
-          {t('Start a New Discussion')}
-        </Button>
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button>
+                  <PenSquare className="mr-2 h-4 w-4" />
+                  {t('Start a New Discussion')}
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                    <DialogTitle>{t('Start a New Discussion')}</DialogTitle>
+                    <DialogDescription>
+                        {t("Share your thoughts with the community. Please be respectful.")}
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="title" className="text-right">
+                            {t('Title')}
+                        </Label>
+                        <Input id="title" placeholder={t("Your discussion title...")} className="col-span-3" />
+                    </div>
+                    <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="content" className="text-right mt-2">
+                           {t('Content')}
+                        </Label>
+                        <Textarea id="content" placeholder={t("Write your post content here...")} className="col-span-3" rows={5}/>
+                    </div>
+                </div>
+                <DialogFooter>
+                    <DialogClose asChild>
+                        <Button type="submit" onClick={handleNewDiscussion}>{t('Post Discussion')}</Button>
+                    </DialogClose>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
       </div>
 
       <Card>
