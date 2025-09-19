@@ -7,15 +7,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { forumComments, forumPosts } from "@/lib/data";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { useTranslation } from "@/hooks/use-translation";
 
-export default function ForumPostPage({
-  params,
-}: {
-  params: { channel: string; post: string };
-}) {
+export default function ForumPostPage() {
   const { t } = useTranslation();
+  const params = useParams<{ channel: string; post: string }>();
   const post = forumPosts.find((p) => p.id === params.post && p.channelId === params.channel);
   if (!post) {
     notFound();

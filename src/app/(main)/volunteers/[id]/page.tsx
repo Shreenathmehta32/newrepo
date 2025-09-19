@@ -31,7 +31,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function VolunteerCallPage() {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const params = useParams();
+  const params = useParams<{ id: string }>();
   const volunteer = volunteers.find((v) => v.id === params.id);
 
   const [isMicOn, setIsMicOn] = useState(true);

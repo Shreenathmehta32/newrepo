@@ -304,7 +304,7 @@ function ConfirmationStep({
 
 export default function BookAppointmentPage() {
   const { t } = useTranslation();
-  const params = useParams();
+  const params = useParams<{ id: string }>();
   const doctor = doctors.find((d) => d.id === params.id);
 
   const [step, setStep] = useState(1);

@@ -13,16 +13,13 @@ import { forumChannels, forumPosts } from "@/lib/data";
 import { ForumPost } from "@/lib/definitions";
 import { ArrowLeft, MessageCircle, PenSquare } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
 
-export default function ForumChannelPage({
-  params,
-}: {
-  params: { channel: string };
-}) {
+export default function ForumChannelPage() {
   const { t } = useTranslation();
+  const params = useParams<{ channel: string }>();
   const channel = forumChannels.find((c) => c.id === params.channel);
   if (!channel) {
     notFound();
