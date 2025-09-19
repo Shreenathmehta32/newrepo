@@ -19,6 +19,7 @@ import {
   Trophy,
   Flame,
   Star,
+  Mic,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -119,6 +120,13 @@ export default function DashboardPage() {
       imgId: "dashboard-chatbot",
     },
     {
+      title: t("Voice Chatbot"),
+      description: t("Speak with an AI assistant for voice-based support."),
+      href: "/voice-chatbot",
+      icon: Mic,
+      imgId: "dashboard-voice-chatbot",
+    },
+    {
       title: t("Resource Library"),
       description: t("Explore articles, videos, and guides for mental wellness."),
       href: "/resources",
@@ -138,13 +146,6 @@ export default function DashboardPage() {
       href: "/forum",
       icon: MessagesSquare,
       imgId: "dashboard-forum",
-    },
-    {
-      title: t("Connect with Volunteers"),
-      description: t("Talk to a trained peer supporter who is here to listen."),
-      href: "/volunteers",
-      icon: Users,
-      imgId: "dashboard-volunteers",
     },
     {
       title: t("Private Diary"),

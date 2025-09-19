@@ -42,6 +42,12 @@
       "description": "Illustration for the AI chatbot feature.",
       "imageUrl": "https://picsum.photos/seed/108/600/400",
       "imageHint": "robot chat"
+    },
+    {
+      "id": "dashboard-voice-chatbot",
+      "description": "Illustration for the AI voice chatbot feature.",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "sound waves"
     }
   ]
 }
